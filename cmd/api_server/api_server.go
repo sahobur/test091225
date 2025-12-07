@@ -1,22 +1,22 @@
-package server
+package apiserver
 
 import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"test/internal/handler"
 
 	"github.com/spf13/cobra"
 )
 
 var Cmd = &cobra.Command{
 	Use:   "server",
-	Short: "server",
+	Short: "run rest api server",
 	RunE: func(cmd *cobra.Command, _ []string) error {
-		slog.Info("start server")
+		slog.Info("api server start")
 
-		http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-			fmt.Fprintln(w, "Hello, World!")
-		})
+		http.HandleFunc("/check", handler.CheckHandler)
+		//http.HandleFunc("/status", statusHandler)
 
 		fmt.Println("Server listening on :8080")
 		err := http.ListenAndServe(":8080", nil)

@@ -4,8 +4,8 @@ import (
 	"log/slog"
 	"os"
 
-	"test/cmd/server"
-	urlprocessor "test/cmd/url_processor"
+	apiserver "test/cmd/api_server"
+	"test/cmd/checker"
 
 	"github.com/spf13/cobra"
 )
@@ -25,6 +25,6 @@ func Execute() {
 }
 
 func init() {
-	rootCmd.AddCommand(server.Cmd)
-	rootCmd.AddCommand(urlprocessor.Cmd)
+	rootCmd.AddCommand(apiserver.Cmd)
+	rootCmd.AddCommand(checker.Cmd)
 }
