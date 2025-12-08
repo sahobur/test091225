@@ -117,6 +117,102 @@ func (x *GetDomainsStatusResponse) GetLinksNum() int32 {
 	return 0
 }
 
+type GetReportsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	LinkLists     []int32                `protobuf:"varint,1,rep,packed,name=link_lists,json=linkLists,proto3" json:"link_lists,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetReportsRequest) Reset() {
+	*x = GetReportsRequest{}
+	mi := &file_api_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetReportsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetReportsRequest) ProtoMessage() {}
+
+func (x *GetReportsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetReportsRequest.ProtoReflect.Descriptor instead.
+func (*GetReportsRequest) Descriptor() ([]byte, []int) {
+	return file_api_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *GetReportsRequest) GetLinkLists() []int32 {
+	if x != nil {
+		return x.LinkLists
+	}
+	return nil
+}
+
+type GetReportsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	FileName      string                 `protobuf:"bytes,1,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
+	PdfData       []byte                 `protobuf:"bytes,2,opt,name=pdf_data,json=pdfData,proto3" json:"pdf_data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetReportsResponse) Reset() {
+	*x = GetReportsResponse{}
+	mi := &file_api_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetReportsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetReportsResponse) ProtoMessage() {}
+
+func (x *GetReportsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetReportsResponse.ProtoReflect.Descriptor instead.
+func (*GetReportsResponse) Descriptor() ([]byte, []int) {
+	return file_api_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *GetReportsResponse) GetFileName() string {
+	if x != nil {
+		return x.FileName
+	}
+	return ""
+}
+
+func (x *GetReportsResponse) GetPdfData() []byte {
+	if x != nil {
+		return x.PdfData
+	}
+	return nil
+}
+
 var File_api_proto protoreflect.FileDescriptor
 
 const file_api_proto_rawDesc = "" +
@@ -129,9 +225,17 @@ const file_api_proto_rawDesc = "" +
 	"\tlinks_num\x18\x02 \x01(\x05R\blinksNum\x1a?\n" +
 	"\x11DomainStatusEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x012R\n" +
+	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x01\"2\n" +
+	"\x11GetReportsRequest\x12\x1d\n" +
+	"\n" +
+	"link_lists\x18\x01 \x03(\x05R\tlinkLists\"L\n" +
+	"\x12GetReportsResponse\x12\x1b\n" +
+	"\tfile_name\x18\x01 \x01(\tR\bfileName\x12\x19\n" +
+	"\bpdf_data\x18\x02 \x01(\fR\apdfData2\x93\x01\n" +
 	"\x03Api\x12K\n" +
-	"\x10GetDomainsStatus\x12\x16.api.GetDomainsRequest\x1a\x1d.api.GetDomainsStatusResponse\"\x00B\x11Z\x0fpkg/gen/api;apib\x06proto3"
+	"\x10GetDomainsStatus\x12\x16.api.GetDomainsRequest\x1a\x1d.api.GetDomainsStatusResponse\"\x00\x12?\n" +
+	"\n" +
+	"GetReports\x12\x16.api.GetReportsRequest\x1a\x17.api.GetReportsResponse\"\x00B\x11Z\x0fpkg/gen/api;apib\x06proto3"
 
 var (
 	file_api_proto_rawDescOnce sync.Once
@@ -145,18 +249,22 @@ func file_api_proto_rawDescGZIP() []byte {
 	return file_api_proto_rawDescData
 }
 
-var file_api_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_api_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_api_proto_goTypes = []any{
 	(*GetDomainsRequest)(nil),        // 0: api.GetDomainsRequest
 	(*GetDomainsStatusResponse)(nil), // 1: api.GetDomainsStatusResponse
-	nil,                              // 2: api.GetDomainsStatusResponse.DomainStatusEntry
+	(*GetReportsRequest)(nil),        // 2: api.GetReportsRequest
+	(*GetReportsResponse)(nil),       // 3: api.GetReportsResponse
+	nil,                              // 4: api.GetDomainsStatusResponse.DomainStatusEntry
 }
 var file_api_proto_depIdxs = []int32{
-	2, // 0: api.GetDomainsStatusResponse.domain_status:type_name -> api.GetDomainsStatusResponse.DomainStatusEntry
+	4, // 0: api.GetDomainsStatusResponse.domain_status:type_name -> api.GetDomainsStatusResponse.DomainStatusEntry
 	0, // 1: api.Api.GetDomainsStatus:input_type -> api.GetDomainsRequest
-	1, // 2: api.Api.GetDomainsStatus:output_type -> api.GetDomainsStatusResponse
-	2, // [2:3] is the sub-list for method output_type
-	1, // [1:2] is the sub-list for method input_type
+	2, // 2: api.Api.GetReports:input_type -> api.GetReportsRequest
+	1, // 3: api.Api.GetDomainsStatus:output_type -> api.GetDomainsStatusResponse
+	3, // 4: api.Api.GetReports:output_type -> api.GetReportsResponse
+	3, // [3:5] is the sub-list for method output_type
+	1, // [1:3] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
 	1, // [1:1] is the sub-list for extension extendee
 	0, // [0:1] is the sub-list for field type_name
@@ -173,7 +281,7 @@ func file_api_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_proto_rawDesc), len(file_api_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

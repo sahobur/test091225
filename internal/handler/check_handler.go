@@ -61,3 +61,31 @@ func (h handler) CheckHandler(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusOK)
 	w.Write(respData)
 }
+
+func (h handler) ReportsHandler(w http.ResponseWriter, r *http.Request) {
+		ctx := r.Context()
+
+	if r.Method != http.MethodGet {
+		w.WriteHeader(http.StatusMethodNotAllowed)
+		slog.Error("method not allowed", slog.String("method", r.Method))
+		return
+	}
+
+	resp, err := h.srv.GetDomainsStatus(ctx, &api.GetDomainsRequest{})
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		slog.Error("error checking domains", slog.Any("error", err))
+		return
+	}
+
+	respData, err := json.Marshal(resp)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		slog.Error("error marshalling response", slog.Any("error", err))
+		return
+
+	}
+
+	w.Write(respData)
+	w.WriteHeader(http.StatusOK)
+}

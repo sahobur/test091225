@@ -20,6 +20,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	Api_GetDomainsStatus_FullMethodName = "/api.Api/GetDomainsStatus"
+	Api_GetReports_FullMethodName       = "/api.Api/GetReports"
 )
 
 // ApiClient is the client API for Api service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ApiClient interface {
 	GetDomainsStatus(ctx context.Context, in *GetDomainsRequest, opts ...grpc.CallOption) (*GetDomainsStatusResponse, error)
+	GetReports(ctx context.Context, in *GetReportsRequest, opts ...grpc.CallOption) (*GetReportsResponse, error)
 }
 
 type apiClient struct {
@@ -47,11 +49,22 @@ func (c *apiClient) GetDomainsStatus(ctx context.Context, in *GetDomainsRequest,
 	return out, nil
 }
 
+func (c *apiClient) GetReports(ctx context.Context, in *GetReportsRequest, opts ...grpc.CallOption) (*GetReportsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetReportsResponse)
+	err := c.cc.Invoke(ctx, Api_GetReports_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ApiServer is the server API for Api service.
 // All implementations must embed UnimplementedApiServer
 // for forward compatibility.
 type ApiServer interface {
 	GetDomainsStatus(context.Context, *GetDomainsRequest) (*GetDomainsStatusResponse, error)
+	GetReports(context.Context, *GetReportsRequest) (*GetReportsResponse, error)
 	mustEmbedUnimplementedApiServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedApiServer struct{}
 
 func (UnimplementedApiServer) GetDomainsStatus(context.Context, *GetDomainsRequest) (*GetDomainsStatusResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetDomainsStatus not implemented")
+}
+func (UnimplementedApiServer) GetReports(context.Context, *GetReportsRequest) (*GetReportsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetReports not implemented")
 }
 func (UnimplementedApiServer) mustEmbedUnimplementedApiServer() {}
 func (UnimplementedApiServer) testEmbeddedByValue()             {}
@@ -104,6 +120,24 @@ func _Api_GetDomainsStatus_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Api_GetReports_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetReportsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ApiServer).GetReports(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Api_GetReports_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ApiServer).GetReports(ctx, req.(*GetReportsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Api_ServiceDesc is the grpc.ServiceDesc for Api service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var Api_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetDomainsStatus",
 			Handler:    _Api_GetDomainsStatus_Handler,
+		},
+		{
+			MethodName: "GetReports",
+			Handler:    _Api_GetReports_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

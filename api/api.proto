@@ -4,6 +4,7 @@ option go_package = "pkg/gen/api;api";
 
 service Api {
   rpc GetDomainsStatus(GetDomainsRequest) returns (GetDomainsStatusResponse) {}
+  rpc GetReports(GetReportsRequest) returns (GetReportsResponse){}
 }
 
 message GetDomainsRequest {
@@ -13,4 +14,13 @@ message GetDomainsRequest {
 message GetDomainsStatusResponse{
     map <string,bool> domain_status = 1;
     int32 links_num = 2;
+}
+
+message GetReportsRequest {
+    repeated int32 link_lists = 1;
+}
+
+message GetReportsResponse {
+    string file_name = 1;
+    bytes pdf_data = 2;
 }

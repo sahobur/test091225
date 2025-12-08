@@ -45,7 +45,7 @@ var Cmd = &cobra.Command{
 		handler := handler.NewHandler(srv)
 
 		http.HandleFunc("/check", handler.CheckHandler)
-		//http.HandleFunc("/status", statusHandler)
+		http.HandleFunc("/reports", handler.ReportsHandler)
 
 		fmt.Println("Server listening on :8080")
 		err = http.ListenAndServe(":8080", nil)
