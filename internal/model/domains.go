@@ -4,8 +4,9 @@ type Req struct {
 	Links []string `json:"links"`
 }
 
-type DomainsStatus map[string]bool
+// type DomainsStatus map[string]bool `json:"links"`
 type DomainsStatusResponse struct {
-	DomainsStatus `json:"links"`
-	LinksNum      int `json:"links_num"`
+	//type DomainsStatus map[string]bool `json:"links"`
+	DomainsStatus map[string]bool `json:"links"`
+	LinksNum      int             `json:"links_num"`
 }

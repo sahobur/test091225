@@ -2,8 +2,12 @@ package grpcservice
 
 import (
 	"context"
+	"encoding/json"
+	"errors"
 	"log/slog"
 	"net/http"
+	"os"
+	"path/filepath"
 	"strings"
 	"sync"
 	"test/internal/model"
@@ -13,28 +17,32 @@ import (
 	"google.golang.org/grpc/status"
 )
 
-var (
-	Responses []model.DomainsStatusResponse
-	index     int
-)
+var ErrFileNotExist = errors.New("file not found")
 
 type checkerService struct {
 	api.UnimplementedApiServer
+	Data            respMap
+	storageFilePath string
 }
 
-func NewCheckerService() api.ApiServer {
-	return &checkerService{}
+func NewCheckerService(path string) *checkerService {
+	return &checkerService{
+		Data: respMap{
+			m: make(map[string]bool),
+		},
+		storageFilePath: path,
+	}
 }
 
 type respMap struct {
-	mu sync.Mutex
-	m  map[string]bool
+	mu        sync.Mutex
+	m         map[string]bool
+	Responses []model.DomainsStatusResponse
+	index     int
 }
 
 func (c *checkerService) GetDomainsStatus(ctx context.Context, req *api.GetDomainsRequest) (
 	*api.GetDomainsStatusResponse, error) {
-
-	var ds = respMap{m: make(model.DomainsStatus)}
 
 	if len(req.Domains) == 0 {
 		return &api.GetDomainsStatusResponse{}, status.Error(codes.InvalidArgument, "domains list is empty")
@@ -46,31 +54,33 @@ func (c *checkerService) GetDomainsStatus(ctx context.Context, req *api.GetDomai
 		wg.Go(func() {
 			if checkUrl(u) {
 				slog.Info("check domain", slog.String("url", u), slog.String("status", "is ok"))
-				ds.mu.Lock()
-				ds.m[u] = true
-				ds.mu.Unlock()
+				c.Data.mu.Lock()
+				c.Data.m[u] = true
+				c.Data.mu.Unlock()
 			} else {
 				slog.Info("check domain", slog.String("url", u), slog.String("status", "is not ok"))
-				ds.mu.Lock()
-				ds.m[u] = false
-				ds.mu.Unlock()
+				c.Data.mu.Lock()
+				c.Data.m[u] = false
+				c.Data.mu.Unlock()
 			}
 		})
 	}
 
 	wg.Wait()
 
-	index++
+	c.Data.mu.Lock()
+	defer c.Data.mu.Unlock()
 
-	Responses = append(Responses, model.DomainsStatusResponse{
-		DomainsStatus: ds.m,
-		LinksNum:      index,
+	c.Data.index++
+	c.Data.Responses = append(c.Data.Responses, model.DomainsStatusResponse{
+		DomainsStatus: c.Data.m,
+		LinksNum:      c.Data.index,
 	})
 
 	// fmt.Printf("---------------------------------------\n%+v\n", Responses)
 	return &api.GetDomainsStatusResponse{
-		DomainStatus: ds.m,
-		LinksNum:     int32(index),
+		DomainStatus: c.Data.m,
+		LinksNum:     int32(c.Data.index),
 	}, nil
 }
 
@@ -94,7 +104,54 @@ func ensureHTTP(url string) string {
 	return url
 }
 
-func SaveToFile(ds []model.DomainsStatusResponse) error {
+func (c *checkerService) LoadFromFile() ([]model.DomainsStatusResponse, error) {
+	if !FileExists(c.storageFilePath) {
+		return []model.DomainsStatusResponse{}, ErrFileNotExist
+	}
 
+	file, err := os.ReadFile(c.storageFilePath)
+	if err != nil {
+		return nil, err
+	}
+	err = json.Unmarshal(file, &c.Data.Responses)
+	if err != nil {
+		return nil, err
+	}
+	c.Data.index = len(c.Data.Responses)
+	return c.Data.Responses, nil
+}
+func (c *checkerService) SaveToFile(ds []model.DomainsStatusResponse) error {
+	data, err := json.Marshal(ds)
+	if err != nil {
+		return err
+	}
+	err = saveData(c.storageFilePath, data, 0644)
+	if err != nil {
+		return err
+	}
 	return nil
+}
+
+func saveData(filePath string, data []byte, perm os.FileMode) error {
+	if err := os.MkdirAll(filepath.Dir(filePath), 0755); err != nil {
+		return err
+	}
+
+	file, err := os.OpenFile(filePath, os.O_TRUNC|os.O_CREATE|os.O_WRONLY, perm)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+
+	_, err = file.Write(data)
+	return err
+}
+
+func FileExists(filePath string) bool {
+	info, err := os.Stat(filePath)
+	if os.IsNotExist(err) {
+		return false
+	}
+
+	return !info.IsDir()
 }

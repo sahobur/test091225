@@ -60,7 +60,7 @@ func (s *ApiServer) CheckDomains(ctx context.Context, req *model.Req) (model.Dom
 		return model.DomainsStatusResponse{}, err
 	}
 
-	ds := make(model.DomainsStatus)
+	ds := make(map[string]bool)
 
 	if len(resp.DomainStatus) == 0 {
 		return model.DomainsStatusResponse{}, errors.New("got empty checked urls list")

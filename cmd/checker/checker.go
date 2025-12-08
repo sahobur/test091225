@@ -4,6 +4,8 @@ import (
 	"log/slog"
 	"net"
 	"os"
+	"os/signal"
+	"syscall"
 	"time"
 
 	"test/internal/service/grpcservice"
@@ -17,14 +19,16 @@ import (
 )
 
 const port = "8088"
+const path = "data.json"
 
 var Cmd = &cobra.Command{
 	Use:   "checker",
 	Short: "run url checker",
 	RunE: func(cmd *cobra.Command, _ []string) error {
 		slog.Info("start url checker")
-
-				w := os.Stderr
+		ctx, cancel := signal.NotifyContext(cmd.Context(), syscall.SIGINT, syscall.SIGTERM)
+		defer cancel()
+		w := os.Stderr
 		slog.SetDefault(slog.New(
 			tint.NewHandler(w, &tint.Options{
 				Level:      slog.LevelDebug,
@@ -32,13 +36,21 @@ var Cmd = &cobra.Command{
 				AddSource:  true,
 			}),
 		))
-		
+
 		grpcService := grpc.NewServer(
 			grpc.Creds(insecure.NewCredentials()),
 		)
 		reflection.Register(grpcService)
 
-		checkSvc := grpcservice.NewCheckerService()
+		checkSvc := grpcservice.NewCheckerService(path)
+		data, err := checkSvc.LoadFromFile()
+		if err != nil && err != grpcservice.ErrFileNotExist {
+			slog.Error("error loading data from file", slog.Any("error", err))
+			return err
+		}
+
+		checkSvc.Data.Responses = data
+
 		api.RegisterApiServer(grpcService, checkSvc)
 
 		listener, err := net.Listen("tcp", ":"+port)
@@ -47,10 +59,25 @@ var Cmd = &cobra.Command{
 			os.Exit(1)
 		}
 		slog.Info("start grpc server", slog.String("port", port))
-		if err := grpcService.Serve(listener); err != nil {
-			slog.Error("failed to serve: %v", slog.Any("error", err))
-			os.Exit(1)
+		go func() {
+			err := grpcService.Serve(listener)
+			if err != nil {
+				slog.Error("failed to serve: %v", slog.Any("error", err))
+				os.Exit(1)
+			}
+		}()
+
+		<-ctx.Done()
+		slog.Info("shutting down gRPC server")
+		grpcService.GracefulStop()
+		slog.Info("gRPC server stopped, savig data to file")
+		err = checkSvc.SaveToFile(checkSvc.Data.Responses)
+		if err != nil {
+			slog.Error("error saving data to file", slog.Any("error", err))
+			return err
 		}
+
+		slog.Info("data saved to file")
 
 		return nil
 	},
