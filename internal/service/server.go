@@ -46,13 +46,8 @@ func (s *ApiServer) CheckDomains(ctx context.Context, req *model.Req) (model.Dom
 		return req.Links[i] < req.Links[j]
 	})
 
-	conn, err := NewGrpcConn()
-	if err != nil {
-		return model.DomainsStatusResponse{}, err
-	}
-
-	client := api.NewApiClient(conn)
-	resp, err = client.GetDomainsStatus(ctx, &api.GetDomainsRequest{Domains: req.Links})
+	
+	resp, err := s.grpcClient.GetDomainsStatus(ctx, &api.GetDomainsRequest{Domains: req.Links})
 	if err != nil {
 		return model.DomainsStatusResponse{}, err
 	}

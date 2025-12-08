@@ -14,6 +14,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
+const restAddr = ":8080"
+
 var Cmd = &cobra.Command{
 	Use:   "server",
 	Short: "run rest api server",
@@ -34,16 +36,17 @@ var Cmd = &cobra.Command{
 			return err
 		}
 
-		client := api.NewApiClient(conn)
+		grpcClient := api.NewApiClient(conn)
 
-		srv := service.NewApiServer(":8080", client)
+		srv := service.NewApiServer(restAddr, grpcClient)
 
 		handler := handler.NewHandler(srv)
 
 		http.HandleFunc("/check", handler.CheckHandler)
 		http.HandleFunc("/reports", handler.ReportsHandler)
 
-		fmt.Println("Server listening on :8080")
+		slog.Info("Server listening on", slog.String("interface", restAddr))
+
 		err = http.ListenAndServe(":8080", nil)
 		if err != nil {
 			fmt.Println("Error starting server:", err)

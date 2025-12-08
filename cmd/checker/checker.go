@@ -25,7 +25,6 @@ var Cmd = &cobra.Command{
 	Use:   "checker",
 	Short: "run url checker",
 	RunE: func(cmd *cobra.Command, _ []string) error {
-		slog.Info("start url checker")
 		ctx, cancel := signal.NotifyContext(cmd.Context(), syscall.SIGINT, syscall.SIGTERM)
 		defer cancel()
 		w := os.Stderr
@@ -36,6 +35,8 @@ var Cmd = &cobra.Command{
 				AddSource:  true,
 			}),
 		))
+
+		slog.Info("start url checker")
 
 		grpcService := grpc.NewServer(
 			grpc.Creds(insecure.NewCredentials()),
