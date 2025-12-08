@@ -10,7 +10,7 @@ protogen: ## Generate rpc service
 	--go-grpc_opt=paths=source_relative ./api/api.proto
 
 build: ## Build service 
-	go build -o bin/apiservice main.go
+	go build  -o bin/apiservice main.go
 
 
 run-checker: ## Run checker

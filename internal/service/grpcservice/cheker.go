@@ -26,10 +26,15 @@ func NewCheckerService() api.ApiServer {
 	return &checkerService{}
 }
 
+type respMap struct {
+	mu sync.Mutex
+	m  map[string]bool
+}
+
 func (c *checkerService) GetDomainsStatus(ctx context.Context, req *api.GetDomainsRequest) (
 	*api.GetDomainsStatusResponse, error) {
 
-	ds := make(model.DomainsStatus)
+	var ds = respMap{m: make(model.DomainsStatus)}
 
 	if len(req.Domains) == 0 {
 		return &api.GetDomainsStatusResponse{}, status.Error(codes.InvalidArgument, "domains list is empty")
@@ -41,10 +46,14 @@ func (c *checkerService) GetDomainsStatus(ctx context.Context, req *api.GetDomai
 		wg.Go(func() {
 			if checkUrl(u) {
 				slog.Info("check domain", slog.String("url", u), slog.String("status", "is ok"))
-				ds[u] = true
+				ds.mu.Lock()
+				ds.m[u] = true
+				ds.mu.Unlock()
 			} else {
 				slog.Info("check domain", slog.String("url", u), slog.String("status", "is not ok"))
-				ds[u] = false
+				ds.mu.Lock()
+				ds.m[u] = false
+				ds.mu.Unlock()
 			}
 		})
 	}
@@ -54,13 +63,13 @@ func (c *checkerService) GetDomainsStatus(ctx context.Context, req *api.GetDomai
 	index++
 
 	Responses = append(Responses, model.DomainsStatusResponse{
-		DomainsStatus: ds,
+		DomainsStatus: ds.m,
 		LinksNum:      index,
 	})
 
 	// fmt.Printf("---------------------------------------\n%+v\n", Responses)
 	return &api.GetDomainsStatusResponse{
-		DomainStatus: ds,
+		DomainStatus: ds.m,
 		LinksNum:     int32(index),
 	}, nil
 }
