@@ -6,6 +6,6 @@ type Req struct {
 
 type DomainsStatus map[string]bool
 type DomainsStatusResponse struct {
-	DomainsStatus `json:"domains"`
+	DomainsStatus `json:"links"`
 	LinksNum      int `json:"links_num"`
 }

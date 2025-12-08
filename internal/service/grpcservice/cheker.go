@@ -13,6 +13,11 @@ import (
 	"google.golang.org/grpc/status"
 )
 
+var (
+	Responses []model.DomainsStatusResponse
+	index     int
+)
+
 type checkerService struct {
 	api.UnimplementedApiServer
 }
@@ -39,10 +44,18 @@ func (c *checkerService) GetDomainsStatus(ctx context.Context, req *api.GetDomai
 			ds[u] = false
 		}
 	}
-	fmt.Printf("============\n%+v", ds)
+
+	index++
+
+	Responses = append(Responses, model.DomainsStatusResponse{
+		DomainsStatus: ds,
+		LinksNum:      index,
+	})
+
+	// fmt.Printf("---------------------------------------\n%+v\n", Responses)
 	return &api.GetDomainsStatusResponse{
 		DomainStatus: ds,
-		LinksNum:     1111,
+		LinksNum:     int32(index),
 	}, nil
 }
 
@@ -64,4 +77,9 @@ func ensureHTTP(url string) string {
 		return "http://" + url
 	}
 	return url
+}
+
+func SaveToFile(ds []model.DomainsStatusResponse) error {
+	
+	return nil
 }

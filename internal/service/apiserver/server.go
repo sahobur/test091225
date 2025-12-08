@@ -7,12 +7,27 @@ import (
 	"sort"
 	"test/internal/model"
 	api "test/pkg/gen"
+	q "test/pkg/queue"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )
 
 const addr = "localhost:8088"
+
+type ApiServer struct {
+	listen     string
+	grpcClient api.ApiClient
+	queue      q.Queue[model.Req]
+}
+
+func NewApiServer(listen string, queue q.Queue[model.Req], grpcClient api.ApiClient) ApiServer {
+	return ApiServer{
+		listen:     listen,
+		queue:      queue,
+		grpcClient: grpcClient,
+	}
+}
 
 func NewGrpcConn() (*grpc.ClientConn, error) {
 	conn, err := grpc.NewClient(addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
@@ -22,7 +37,12 @@ func NewGrpcConn() (*grpc.ClientConn, error) {
 	return conn, nil
 }
 
-func CheckDomains(ctx context.Context, req *model.Req) (model.DomainsStatusResponse, error) {
+func (s *ApiServer) QueueRequests(urls *model.Req) error {
+
+	return nil
+}
+
+func (s *ApiServer) CheckDomains(ctx context.Context, req *model.Req) (model.DomainsStatusResponse, error) {
 	var resp *api.GetDomainsStatusResponse
 
 	sort.Slice(req.Links, func(i, j int) bool {

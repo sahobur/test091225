@@ -10,7 +10,15 @@ import (
 	service "test/internal/service/apiserver"
 )
 
-func CheckHandler(w http.ResponseWriter, r *http.Request) {
+type handler struct {
+	srv service.ApiServer
+}
+
+func NewHandler(srv service.ApiServer) handler {
+	return handler{srv: srv}
+}
+
+func (h handler) CheckHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 
 	if r.Method != http.MethodPost {
@@ -35,11 +43,21 @@ func CheckHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if _, err := service.CheckDomains(ctx, urls); err != nil {
+	resp, err := h.srv.CheckDomains(ctx, urls)
+	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		slog.Error("error checking domains", slog.Any("error", err))
 		return
 	}
 
+	respData, err := json.Marshal(resp)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		slog.Error("error marshalling response", slog.Any("error", err))
+		return
+
+	}
+
 	w.WriteHeader(http.StatusOK)
+	w.Write(respData)
 }
