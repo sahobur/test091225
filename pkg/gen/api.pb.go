@@ -65,53 +65,9 @@ func (x *GetDomainsRequest) GetDomains() []string {
 	return nil
 }
 
-type GetDomainsStatus struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	DomainStatus  map[string]string      `protobuf:"bytes,1,rep,name=domain_status,json=domainStatus,proto3" json:"domain_status,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetDomainsStatus) Reset() {
-	*x = GetDomainsStatus{}
-	mi := &file_api_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetDomainsStatus) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetDomainsStatus) ProtoMessage() {}
-
-func (x *GetDomainsStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetDomainsStatus.ProtoReflect.Descriptor instead.
-func (*GetDomainsStatus) Descriptor() ([]byte, []int) {
-	return file_api_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *GetDomainsStatus) GetDomainStatus() map[string]string {
-	if x != nil {
-		return x.DomainStatus
-	}
-	return nil
-}
-
 type GetDomainsStatusResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	DomainStatus  []*GetDomainsStatus    `protobuf:"bytes,1,rep,name=domain_status,json=domainStatus,proto3" json:"domain_status,omitempty"`
+	DomainStatus  map[string]bool        `protobuf:"bytes,1,rep,name=domain_status,json=domainStatus,proto3" json:"domain_status,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
 	LinksNum      int32                  `protobuf:"varint,2,opt,name=links_num,json=linksNum,proto3" json:"links_num,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -119,7 +75,7 @@ type GetDomainsStatusResponse struct {
 
 func (x *GetDomainsStatusResponse) Reset() {
 	*x = GetDomainsStatusResponse{}
-	mi := &file_api_proto_msgTypes[2]
+	mi := &file_api_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -131,7 +87,7 @@ func (x *GetDomainsStatusResponse) String() string {
 func (*GetDomainsStatusResponse) ProtoMessage() {}
 
 func (x *GetDomainsStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_msgTypes[2]
+	mi := &file_api_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -144,10 +100,10 @@ func (x *GetDomainsStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDomainsStatusResponse.ProtoReflect.Descriptor instead.
 func (*GetDomainsStatusResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_rawDescGZIP(), []int{2}
+	return file_api_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *GetDomainsStatusResponse) GetDomainStatus() []*GetDomainsStatus {
+func (x *GetDomainsStatusResponse) GetDomainStatus() map[string]bool {
 	if x != nil {
 		return x.DomainStatus
 	}
@@ -167,15 +123,13 @@ const file_api_proto_rawDesc = "" +
 	"\n" +
 	"\tapi.proto\x12\x03api\"-\n" +
 	"\x11GetDomainsRequest\x12\x18\n" +
-	"\adomains\x18\x01 \x03(\tR\adomains\"\xa1\x01\n" +
-	"\x10GetDomainsStatus\x12L\n" +
-	"\rdomain_status\x18\x01 \x03(\v2'.api.GetDomainsStatus.DomainStatusEntryR\fdomainStatus\x1a?\n" +
+	"\adomains\x18\x01 \x03(\tR\adomains\"\xce\x01\n" +
+	"\x18GetDomainsStatusResponse\x12T\n" +
+	"\rdomain_status\x18\x01 \x03(\v2/.api.GetDomainsStatusResponse.DomainStatusEntryR\fdomainStatus\x12\x1b\n" +
+	"\tlinks_num\x18\x02 \x01(\x05R\blinksNum\x1a?\n" +
 	"\x11DomainStatusEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"s\n" +
-	"\x18GetDomainsStatusResponse\x12:\n" +
-	"\rdomain_status\x18\x01 \x03(\v2\x15.api.GetDomainsStatusR\fdomainStatus\x12\x1b\n" +
-	"\tlinks_num\x18\x02 \x01(\x05R\blinksNum2R\n" +
+	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x012R\n" +
 	"\x03Api\x12K\n" +
 	"\x10GetDomainsStatus\x12\x16.api.GetDomainsRequest\x1a\x1d.api.GetDomainsStatusResponse\"\x00B\x11Z\x0fpkg/gen/api;apib\x06proto3"
 
@@ -191,23 +145,21 @@ func file_api_proto_rawDescGZIP() []byte {
 	return file_api_proto_rawDescData
 }
 
-var file_api_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_api_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_api_proto_goTypes = []any{
 	(*GetDomainsRequest)(nil),        // 0: api.GetDomainsRequest
-	(*GetDomainsStatus)(nil),         // 1: api.GetDomainsStatus
-	(*GetDomainsStatusResponse)(nil), // 2: api.GetDomainsStatusResponse
-	nil,                              // 3: api.GetDomainsStatus.DomainStatusEntry
+	(*GetDomainsStatusResponse)(nil), // 1: api.GetDomainsStatusResponse
+	nil,                              // 2: api.GetDomainsStatusResponse.DomainStatusEntry
 }
 var file_api_proto_depIdxs = []int32{
-	3, // 0: api.GetDomainsStatus.domain_status:type_name -> api.GetDomainsStatus.DomainStatusEntry
-	1, // 1: api.GetDomainsStatusResponse.domain_status:type_name -> api.GetDomainsStatus
-	0, // 2: api.Api.GetDomainsStatus:input_type -> api.GetDomainsRequest
-	2, // 3: api.Api.GetDomainsStatus:output_type -> api.GetDomainsStatusResponse
-	3, // [3:4] is the sub-list for method output_type
-	2, // [2:3] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	2, // 0: api.GetDomainsStatusResponse.domain_status:type_name -> api.GetDomainsStatusResponse.DomainStatusEntry
+	0, // 1: api.Api.GetDomainsStatus:input_type -> api.GetDomainsRequest
+	1, // 2: api.Api.GetDomainsStatus:output_type -> api.GetDomainsStatusResponse
+	2, // [2:3] is the sub-list for method output_type
+	1, // [1:2] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_api_proto_init() }
@@ -221,7 +173,7 @@ func file_api_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_proto_rawDesc), len(file_api_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

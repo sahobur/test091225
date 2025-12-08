@@ -2,10 +2,19 @@ package checker
 
 import (
 	"log/slog"
-	"net/http"
+	"net"
+	"os"
+
+	"test/internal/service/grpcservice"
+	api "test/pkg/gen"
 
 	"github.com/spf13/cobra"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/reflection"
 )
+
+const port = "8088"
 
 var Cmd = &cobra.Command{
 	Use:   "checker",
@@ -13,18 +22,25 @@ var Cmd = &cobra.Command{
 	RunE: func(cmd *cobra.Command, _ []string) error {
 		slog.Info("start url checker")
 
+		grpcService := grpc.NewServer(
+			grpc.Creds(insecure.NewCredentials()),
+		)
+		reflection.Register(grpcService)
+
+		checkSvc := grpcservice.NewCheckerService()
+		api.RegisterApiServer(grpcService, checkSvc)
+
+		listener, err := net.Listen("tcp", ":"+port)
+		if err != nil {
+			slog.Error("failed to listen: %v", slog.Any("error", err))
+			os.Exit(1)
+		}
+		slog.Info("start grpc server", slog.String("port", port))
+		if err := grpcService.Serve(listener); err != nil {
+			slog.Error("failed to serve: %v", slog.Any("error", err))
+			os.Exit(1)
+		}
+
 		return nil
 	},
-}
-
-func checkUrl(url string) bool {
-	slog.Info("check url", slog.String("url", url)) // TODO: check url)
-	res, err := http.Get(url)
-	if err != nil {
-		return false
-	}
-
-	defer res.Body.Close()
-
-	return res.StatusCode == http.StatusOK
 }

@@ -6,9 +6,13 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
+	"test/internal/model"
+	service "test/internal/service/apiserver"
 )
 
 func CheckHandler(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+
 	if r.Method != http.MethodPost {
 		w.WriteHeader(http.StatusMethodNotAllowed)
 		slog.Error("method not allowed", slog.String("method", r.Method))
@@ -24,18 +28,18 @@ func CheckHandler(w http.ResponseWriter, r *http.Request) {
 	defer r.Body.Close()
 	fmt.Println(string(body))
 
-	type Req struct {
-		Links []string `json:"links"`
-	}
-
-	urls := &Req{}
+	urls := &model.Req{}
 
 	if err := json.Unmarshal(body, urls); err != nil {
 		http.Error(w, "Error parsing request body", http.StatusBadRequest)
 		return
 	}
 
-	for _, url := range urls.Links {
-		fmt.Println(url)
+	if _, err := service.CheckDomains(ctx, urls); err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		slog.Error("error checking domains", slog.Any("error", err))
+		return
 	}
+
+	w.WriteHeader(http.StatusOK)
 }

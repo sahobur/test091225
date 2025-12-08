@@ -10,11 +10,7 @@ message GetDomainsRequest {
   repeated string domains = 1;
 }
 
-message GetDomainsStatus {
-  map <string,string> domain_status = 1;
-}
-
 message GetDomainsStatusResponse{
-    repeated GetDomainsStatus domain_status = 1;
+    map <string,bool> domain_status = 1;
     int32 links_num = 2;
 }

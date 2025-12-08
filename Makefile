@@ -1,20 +1,23 @@
-SERVICE_NAME=checker
-
 help: ## Show this help
 	@sed -ne '/@sed/!s/## //p' $(MAKEFILE_LIST)
 
 
-.PHONY: run
-api-server: ## Generate rpc service
+protogen: ## Generate rpc service
 	protoc -I ./api \
 	--go_out=./pkg/gen \
 	--go_opt=paths=source_relative \
 	--go-grpc_out=./pkg/gen \
 	--go-grpc_opt=paths=source_relative ./api/api.proto
 
-.PHONY: build
 build: ## Build service 
-	go build -o bin/$(SERVICE_NAME) main.go
+	go build -o bin/apiservice main.go
+
+
+run-checker: ## Run checker
+	go run . checker
+
+run-apiserver: ## Run api server
+	go run . server
 
 check:
 	curl -XPOST -d '{"links": ["google.com","mail.ru","yandex.ru","badsite.bad"]}' 0.0.0.0:8080/check
