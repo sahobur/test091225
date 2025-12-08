@@ -4,12 +4,15 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"os"
 	"test/internal/handler"
 	"test/internal/model"
 	service "test/internal/service/apiserver"
 	api "test/pkg/gen"
 	"test/pkg/queue"
+	"time"
 
+	"github.com/lmittmann/tint"
 	"github.com/spf13/cobra"
 )
 
@@ -17,6 +20,15 @@ var Cmd = &cobra.Command{
 	Use:   "server",
 	Short: "run rest api server",
 	RunE: func(cmd *cobra.Command, _ []string) error {
+		w := os.Stderr
+		slog.SetDefault(slog.New(
+			tint.NewHandler(w, &tint.Options{
+				Level:      slog.LevelDebug,
+				TimeFormat: time.TimeOnly,
+				AddSource:  true,
+			}),
+		))
+
 		slog.Info("api server start")
 
 		conn, err := service.NewGrpcConn()

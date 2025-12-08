@@ -3,6 +3,7 @@ module test
 go 1.25.1
 
 require (
+	github.com/lmittmann/tint v1.1.2
 	github.com/spf13/cobra v1.10.1
 	google.golang.org/grpc v1.77.0
 	google.golang.org/protobuf v1.36.10

@@ -2,10 +2,10 @@ package grpcservice
 
 import (
 	"context"
-	"fmt"
 	"log/slog"
 	"net/http"
 	"strings"
+	"sync"
 	"test/internal/model"
 	api "test/pkg/gen"
 
@@ -35,15 +35,21 @@ func (c *checkerService) GetDomainsStatus(ctx context.Context, req *api.GetDomai
 		return &api.GetDomainsStatusResponse{}, status.Error(codes.InvalidArgument, "domains list is empty")
 	}
 
+	wg := sync.WaitGroup{}
+
 	for _, u := range req.Domains { //TODO: make results persistent
-		if checkUrl(u) {
-			slog.Info("check domain", slog.String("url", u), slog.String("status", "is ok"))
-			ds[u] = true
-		} else {
-			slog.Info("check domain", slog.String("url", u), slog.String("status", "is not ok"))
-			ds[u] = false
-		}
+		wg.Go(func() {
+			if checkUrl(u) {
+				slog.Info("check domain", slog.String("url", u), slog.String("status", "is ok"))
+				ds[u] = true
+			} else {
+				slog.Info("check domain", slog.String("url", u), slog.String("status", "is not ok"))
+				ds[u] = false
+			}
+		})
 	}
+
+	wg.Wait()
 
 	index++
 
@@ -64,7 +70,7 @@ func checkUrl(url string) bool {
 
 	resp, err := http.Get(ensureHTTP(url))
 	if err != nil {
-		fmt.Printf("Error making request: %v\n", err)
+		slog.Error("Error making request", slog.String("error", err.Error()))
 		return false
 	}
 	defer resp.Body.Close()
@@ -80,6 +86,6 @@ func ensureHTTP(url string) string {
 }
 
 func SaveToFile(ds []model.DomainsStatusResponse) error {
-	
+
 	return nil
 }

@@ -4,10 +4,12 @@ import (
 	"log/slog"
 	"net"
 	"os"
+	"time"
 
 	"test/internal/service/grpcservice"
 	api "test/pkg/gen"
 
+	"github.com/lmittmann/tint"
 	"github.com/spf13/cobra"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
@@ -22,6 +24,15 @@ var Cmd = &cobra.Command{
 	RunE: func(cmd *cobra.Command, _ []string) error {
 		slog.Info("start url checker")
 
+				w := os.Stderr
+		slog.SetDefault(slog.New(
+			tint.NewHandler(w, &tint.Options{
+				Level:      slog.LevelDebug,
+				TimeFormat: time.TimeOnly,
+				AddSource:  true,
+			}),
+		))
+		
 		grpcService := grpc.NewServer(
 			grpc.Creds(insecure.NewCredentials()),
 		)
