@@ -1,4 +1,4 @@
-package grpcservice
+package service
 
 import (
 	"testing"

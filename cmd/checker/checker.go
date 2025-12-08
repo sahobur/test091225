@@ -8,7 +8,7 @@ import (
 	"syscall"
 	"time"
 
-	"test/internal/service/grpcservice"
+	"test/internal/service"
 	api "test/pkg/gen"
 
 	"github.com/lmittmann/tint"
@@ -42,9 +42,9 @@ var Cmd = &cobra.Command{
 		)
 		reflection.Register(grpcService)
 
-		checkSvc := grpcservice.NewCheckerService(path)
+		checkSvc := service.NewCheckerService(path)
 		data, err := checkSvc.LoadFromFile()
-		if err != nil && err != grpcservice.ErrFileNotExist {
+		if err != nil && err != service.ErrFileNotExist {
 			slog.Error("error loading data from file", slog.Any("error", err))
 			return err
 		}

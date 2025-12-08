@@ -10,3 +10,7 @@ type DomainsStatusResponse struct {
 	DomainsStatus map[string]bool `json:"links"`
 	LinksNum      int             `json:"links_num"`
 }
+
+type GetReports struct {
+	LinksList []string `json:"links_list"`
+}

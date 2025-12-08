@@ -7,7 +7,6 @@ import (
 	"sort"
 	"test/internal/model"
 	api "test/pkg/gen"
-	q "test/pkg/queue"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
@@ -18,13 +17,11 @@ const addr = "localhost:8088"
 type ApiServer struct {
 	listen     string
 	grpcClient api.ApiClient
-	queue      q.Queue[model.Req]
 }
 
-func NewApiServer(listen string, queue q.Queue[model.Req], grpcClient api.ApiClient) ApiServer {
+func NewApiServer(listen string, grpcClient api.ApiClient) ApiServer {
 	return ApiServer{
 		listen:     listen,
-		queue:      queue,
 		grpcClient: grpcClient,
 	}
 }
@@ -73,4 +70,8 @@ func (s *ApiServer) CheckDomains(ctx context.Context, req *model.Req) (model.Dom
 		LinksNum:      int(resp.LinksNum),
 	}, nil
 
+}
+
+func (s *ApiServer) GetReports(ctx context.Context, req *model.GetReports) (model.DomainsStatusResponse, error) {
+	return model.DomainsStatusResponse{}, nil
 }

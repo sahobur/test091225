@@ -6,10 +6,8 @@ import (
 	"net/http"
 	"os"
 	"test/internal/handler"
-	"test/internal/model"
-	service "test/internal/service/apiserver"
+	"test/internal/service"
 	api "test/pkg/gen"
-	"test/pkg/queue"
 	"time"
 
 	"github.com/lmittmann/tint"
@@ -36,11 +34,9 @@ var Cmd = &cobra.Command{
 			return err
 		}
 
-		queue := queue.New[model.Req]()
-
 		client := api.NewApiClient(conn)
 
-		srv := service.NewApiServer(":8080", *queue, client)
+		srv := service.NewApiServer(":8080", client)
 
 		handler := handler.NewHandler(srv)
 
