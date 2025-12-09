@@ -41,6 +41,7 @@ type respMap struct {
 	index     int
 }
 
+
 func (c *checkerService) GetDomainsStatus(ctx context.Context, req *api.GetDomainsRequest) (
 	*api.GetDomainsStatusResponse, error) {
 
@@ -51,19 +52,7 @@ func (c *checkerService) GetDomainsStatus(ctx context.Context, req *api.GetDomai
 	wg := sync.WaitGroup{}
 
 	for _, u := range req.Domains { //TODO: make results persistent
-		wg.Go(func() {
-			if checkUrl(u) {
-				slog.Info("check domain", slog.String("url", u), slog.String("status", "is ok"))
-				c.Data.mu.Lock()
-				c.Data.m[u] = true
-				c.Data.mu.Unlock()
-			} else {
-				slog.Info("check domain", slog.String("url", u), slog.String("status", "is not ok"))
-				c.Data.mu.Lock()
-				c.Data.m[u] = false
-				c.Data.mu.Unlock()
-			}
-		})
+		wg.Go(func() { c.SetDomainStatus(u) })
 	}
 
 	wg.Wait()
@@ -82,6 +71,12 @@ func (c *checkerService) GetDomainsStatus(ctx context.Context, req *api.GetDomai
 		DomainStatus: c.Data.m,
 		LinksNum:     int32(c.Data.index),
 	}, nil
+}
+
+func (c *checkerService) SetDomainStatus(domain string) {
+	c.Data.mu.Lock()
+	defer c.Data.mu.Unlock()
+	c.Data.m[domain] = checkUrl(domain)
 }
 
 func checkUrl(url string) bool {

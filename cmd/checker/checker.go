@@ -25,7 +25,7 @@ var Cmd = &cobra.Command{
 	Use:   "checker",
 	Short: "run url checker",
 	RunE: func(cmd *cobra.Command, _ []string) error {
-		ctx, cancel := signal.NotifyContext(cmd.Context(), syscall.SIGINT, syscall.SIGTERM)
+		ctx, cancel := signal.NotifyContext(cmd.Context(), os.Interrupt, syscall.SIGTERM)
 		defer cancel()
 		w := os.Stderr
 		slog.SetDefault(slog.New(
@@ -70,7 +70,7 @@ var Cmd = &cobra.Command{
 
 		<-ctx.Done()
 		slog.Info("shutting down gRPC server")
-		grpcService.GracefulStop()
+		grpcService.Stop()
 		slog.Info("gRPC server stopped, savig data to file")
 		err = checkSvc.SaveToFile(checkSvc.Data.Responses)
 		if err != nil {

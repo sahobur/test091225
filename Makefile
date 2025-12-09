@@ -20,4 +20,4 @@ run-apiserver: ## Run api server
 	go run . server
 
 check: ## curl test data
-	curl -XPOST -d '{"links": ["google.com","mail.ru","yandex.ru","badsite.bad","dzen.ru"]}' 0.0.0.0:8080/check
+	curl -XPOST -d '{"links": ["google.com","mail.ru","yandex.ru","badsite.bad","dzen.ru","habr.com","hh.ru"]}' 0.0.0.0:8080/check

@@ -19,8 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Api_GetDomainsStatus_FullMethodName = "/api.Api/GetDomainsStatus"
-	Api_GetReports_FullMethodName       = "/api.Api/GetReports"
+	Api_GetDomainsStatus_FullMethodName           = "/api.Api/GetDomainsStatus"
+	Api_GetReports_FullMethodName                 = "/api.Api/GetReports"
+	Api_CreateTaskDomainsStatus_FullMethodName    = "/api.Api/CreateTaskDomainsStatus"
+	Api_GetTaskResultDomainsStatus_FullMethodName = "/api.Api/GetTaskResultDomainsStatus"
 )
 
 // ApiClient is the client API for Api service.
@@ -29,6 +31,8 @@ const (
 type ApiClient interface {
 	GetDomainsStatus(ctx context.Context, in *GetDomainsRequest, opts ...grpc.CallOption) (*GetDomainsStatusResponse, error)
 	GetReports(ctx context.Context, in *GetReportsRequest, opts ...grpc.CallOption) (*GetReportsResponse, error)
+	CreateTaskDomainsStatus(ctx context.Context, in *CreateTaskDomainsStatusRequest, opts ...grpc.CallOption) (*CreateTaskDomainsStatusResponse, error)
+	GetTaskResultDomainsStatus(ctx context.Context, in *GetTaskResultDomainsStatusRequest, opts ...grpc.CallOption) (*GetTaskResultDomainsStatusResponse, error)
 }
 
 type apiClient struct {
@@ -59,12 +63,34 @@ func (c *apiClient) GetReports(ctx context.Context, in *GetReportsRequest, opts 
 	return out, nil
 }
 
+func (c *apiClient) CreateTaskDomainsStatus(ctx context.Context, in *CreateTaskDomainsStatusRequest, opts ...grpc.CallOption) (*CreateTaskDomainsStatusResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateTaskDomainsStatusResponse)
+	err := c.cc.Invoke(ctx, Api_CreateTaskDomainsStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *apiClient) GetTaskResultDomainsStatus(ctx context.Context, in *GetTaskResultDomainsStatusRequest, opts ...grpc.CallOption) (*GetTaskResultDomainsStatusResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetTaskResultDomainsStatusResponse)
+	err := c.cc.Invoke(ctx, Api_GetTaskResultDomainsStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ApiServer is the server API for Api service.
 // All implementations must embed UnimplementedApiServer
 // for forward compatibility.
 type ApiServer interface {
 	GetDomainsStatus(context.Context, *GetDomainsRequest) (*GetDomainsStatusResponse, error)
 	GetReports(context.Context, *GetReportsRequest) (*GetReportsResponse, error)
+	CreateTaskDomainsStatus(context.Context, *CreateTaskDomainsStatusRequest) (*CreateTaskDomainsStatusResponse, error)
+	GetTaskResultDomainsStatus(context.Context, *GetTaskResultDomainsStatusRequest) (*GetTaskResultDomainsStatusResponse, error)
 	mustEmbedUnimplementedApiServer()
 }
 
@@ -80,6 +106,12 @@ func (UnimplementedApiServer) GetDomainsStatus(context.Context, *GetDomainsReque
 }
 func (UnimplementedApiServer) GetReports(context.Context, *GetReportsRequest) (*GetReportsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetReports not implemented")
+}
+func (UnimplementedApiServer) CreateTaskDomainsStatus(context.Context, *CreateTaskDomainsStatusRequest) (*CreateTaskDomainsStatusResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateTaskDomainsStatus not implemented")
+}
+func (UnimplementedApiServer) GetTaskResultDomainsStatus(context.Context, *GetTaskResultDomainsStatusRequest) (*GetTaskResultDomainsStatusResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetTaskResultDomainsStatus not implemented")
 }
 func (UnimplementedApiServer) mustEmbedUnimplementedApiServer() {}
 func (UnimplementedApiServer) testEmbeddedByValue()             {}
@@ -138,6 +170,42 @@ func _Api_GetReports_Handler(srv interface{}, ctx context.Context, dec func(inte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Api_CreateTaskDomainsStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateTaskDomainsStatusRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ApiServer).CreateTaskDomainsStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Api_CreateTaskDomainsStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ApiServer).CreateTaskDomainsStatus(ctx, req.(*CreateTaskDomainsStatusRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Api_GetTaskResultDomainsStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTaskResultDomainsStatusRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ApiServer).GetTaskResultDomainsStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Api_GetTaskResultDomainsStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ApiServer).GetTaskResultDomainsStatus(ctx, req.(*GetTaskResultDomainsStatusRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Api_ServiceDesc is the grpc.ServiceDesc for Api service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -152,6 +220,14 @@ var Api_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetReports",
 			Handler:    _Api_GetReports_Handler,
+		},
+		{
+			MethodName: "CreateTaskDomainsStatus",
+			Handler:    _Api_CreateTaskDomainsStatus_Handler,
+		},
+		{
+			MethodName: "GetTaskResultDomainsStatus",
+			Handler:    _Api_GetTaskResultDomainsStatus_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

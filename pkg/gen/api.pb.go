@@ -213,6 +213,190 @@ func (x *GetReportsResponse) GetPdfData() []byte {
 	return nil
 }
 
+type CreateTaskDomainsStatusRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Domains       []string               `protobuf:"bytes,1,rep,name=domains,proto3" json:"domains,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateTaskDomainsStatusRequest) Reset() {
+	*x = CreateTaskDomainsStatusRequest{}
+	mi := &file_api_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateTaskDomainsStatusRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateTaskDomainsStatusRequest) ProtoMessage() {}
+
+func (x *CreateTaskDomainsStatusRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateTaskDomainsStatusRequest.ProtoReflect.Descriptor instead.
+func (*CreateTaskDomainsStatusRequest) Descriptor() ([]byte, []int) {
+	return file_api_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *CreateTaskDomainsStatusRequest) GetDomains() []string {
+	if x != nil {
+		return x.Domains
+	}
+	return nil
+}
+
+type CreateTaskDomainsStatusResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	LinksNum      int32                  `protobuf:"varint,1,opt,name=links_num,json=linksNum,proto3" json:"links_num,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateTaskDomainsStatusResponse) Reset() {
+	*x = CreateTaskDomainsStatusResponse{}
+	mi := &file_api_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateTaskDomainsStatusResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateTaskDomainsStatusResponse) ProtoMessage() {}
+
+func (x *CreateTaskDomainsStatusResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateTaskDomainsStatusResponse.ProtoReflect.Descriptor instead.
+func (*CreateTaskDomainsStatusResponse) Descriptor() ([]byte, []int) {
+	return file_api_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *CreateTaskDomainsStatusResponse) GetLinksNum() int32 {
+	if x != nil {
+		return x.LinksNum
+	}
+	return 0
+}
+
+type GetTaskResultDomainsStatusRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	LinksNum      int32                  `protobuf:"varint,1,opt,name=links_num,json=linksNum,proto3" json:"links_num,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTaskResultDomainsStatusRequest) Reset() {
+	*x = GetTaskResultDomainsStatusRequest{}
+	mi := &file_api_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTaskResultDomainsStatusRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTaskResultDomainsStatusRequest) ProtoMessage() {}
+
+func (x *GetTaskResultDomainsStatusRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTaskResultDomainsStatusRequest.ProtoReflect.Descriptor instead.
+func (*GetTaskResultDomainsStatusRequest) Descriptor() ([]byte, []int) {
+	return file_api_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *GetTaskResultDomainsStatusRequest) GetLinksNum() int32 {
+	if x != nil {
+		return x.LinksNum
+	}
+	return 0
+}
+
+type GetTaskResultDomainsStatusResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DomainStatus  map[string]bool        `protobuf:"bytes,1,rep,name=domain_status,json=domainStatus,proto3" json:"domain_status,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	LinksNum      int32                  `protobuf:"varint,2,opt,name=links_num,json=linksNum,proto3" json:"links_num,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTaskResultDomainsStatusResponse) Reset() {
+	*x = GetTaskResultDomainsStatusResponse{}
+	mi := &file_api_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTaskResultDomainsStatusResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTaskResultDomainsStatusResponse) ProtoMessage() {}
+
+func (x *GetTaskResultDomainsStatusResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTaskResultDomainsStatusResponse.ProtoReflect.Descriptor instead.
+func (*GetTaskResultDomainsStatusResponse) Descriptor() ([]byte, []int) {
+	return file_api_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *GetTaskResultDomainsStatusResponse) GetDomainStatus() map[string]bool {
+	if x != nil {
+		return x.DomainStatus
+	}
+	return nil
+}
+
+func (x *GetTaskResultDomainsStatusResponse) GetLinksNum() int32 {
+	if x != nil {
+		return x.LinksNum
+	}
+	return 0
+}
+
 var File_api_proto protoreflect.FileDescriptor
 
 const file_api_proto_rawDesc = "" +
@@ -231,11 +415,25 @@ const file_api_proto_rawDesc = "" +
 	"link_lists\x18\x01 \x03(\x05R\tlinkLists\"L\n" +
 	"\x12GetReportsResponse\x12\x1b\n" +
 	"\tfile_name\x18\x01 \x01(\tR\bfileName\x12\x19\n" +
-	"\bpdf_data\x18\x02 \x01(\fR\apdfData2\x93\x01\n" +
+	"\bpdf_data\x18\x02 \x01(\fR\apdfData\":\n" +
+	"\x1eCreateTaskDomainsStatusRequest\x12\x18\n" +
+	"\adomains\x18\x01 \x03(\tR\adomains\">\n" +
+	"\x1fCreateTaskDomainsStatusResponse\x12\x1b\n" +
+	"\tlinks_num\x18\x01 \x01(\x05R\blinksNum\"@\n" +
+	"!GetTaskResultDomainsStatusRequest\x12\x1b\n" +
+	"\tlinks_num\x18\x01 \x01(\x05R\blinksNum\"\xe2\x01\n" +
+	"\"GetTaskResultDomainsStatusResponse\x12^\n" +
+	"\rdomain_status\x18\x01 \x03(\v29.api.GetTaskResultDomainsStatusResponse.DomainStatusEntryR\fdomainStatus\x12\x1b\n" +
+	"\tlinks_num\x18\x02 \x01(\x05R\blinksNum\x1a?\n" +
+	"\x11DomainStatusEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x012\xec\x02\n" +
 	"\x03Api\x12K\n" +
 	"\x10GetDomainsStatus\x12\x16.api.GetDomainsRequest\x1a\x1d.api.GetDomainsStatusResponse\"\x00\x12?\n" +
 	"\n" +
-	"GetReports\x12\x16.api.GetReportsRequest\x1a\x17.api.GetReportsResponse\"\x00B\x11Z\x0fpkg/gen/api;apib\x06proto3"
+	"GetReports\x12\x16.api.GetReportsRequest\x1a\x17.api.GetReportsResponse\"\x00\x12f\n" +
+	"\x17CreateTaskDomainsStatus\x12#.api.CreateTaskDomainsStatusRequest\x1a$.api.CreateTaskDomainsStatusResponse\"\x00\x12o\n" +
+	"\x1aGetTaskResultDomainsStatus\x12&.api.GetTaskResultDomainsStatusRequest\x1a'.api.GetTaskResultDomainsStatusResponse\"\x00B\x11Z\x0fpkg/gen/api;apib\x06proto3"
 
 var (
 	file_api_proto_rawDescOnce sync.Once
@@ -249,25 +447,35 @@ func file_api_proto_rawDescGZIP() []byte {
 	return file_api_proto_rawDescData
 }
 
-var file_api_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_api_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_api_proto_goTypes = []any{
-	(*GetDomainsRequest)(nil),        // 0: api.GetDomainsRequest
-	(*GetDomainsStatusResponse)(nil), // 1: api.GetDomainsStatusResponse
-	(*GetReportsRequest)(nil),        // 2: api.GetReportsRequest
-	(*GetReportsResponse)(nil),       // 3: api.GetReportsResponse
-	nil,                              // 4: api.GetDomainsStatusResponse.DomainStatusEntry
+	(*GetDomainsRequest)(nil),                  // 0: api.GetDomainsRequest
+	(*GetDomainsStatusResponse)(nil),           // 1: api.GetDomainsStatusResponse
+	(*GetReportsRequest)(nil),                  // 2: api.GetReportsRequest
+	(*GetReportsResponse)(nil),                 // 3: api.GetReportsResponse
+	(*CreateTaskDomainsStatusRequest)(nil),     // 4: api.CreateTaskDomainsStatusRequest
+	(*CreateTaskDomainsStatusResponse)(nil),    // 5: api.CreateTaskDomainsStatusResponse
+	(*GetTaskResultDomainsStatusRequest)(nil),  // 6: api.GetTaskResultDomainsStatusRequest
+	(*GetTaskResultDomainsStatusResponse)(nil), // 7: api.GetTaskResultDomainsStatusResponse
+	nil, // 8: api.GetDomainsStatusResponse.DomainStatusEntry
+	nil, // 9: api.GetTaskResultDomainsStatusResponse.DomainStatusEntry
 }
 var file_api_proto_depIdxs = []int32{
-	4, // 0: api.GetDomainsStatusResponse.domain_status:type_name -> api.GetDomainsStatusResponse.DomainStatusEntry
-	0, // 1: api.Api.GetDomainsStatus:input_type -> api.GetDomainsRequest
-	2, // 2: api.Api.GetReports:input_type -> api.GetReportsRequest
-	1, // 3: api.Api.GetDomainsStatus:output_type -> api.GetDomainsStatusResponse
-	3, // 4: api.Api.GetReports:output_type -> api.GetReportsResponse
-	3, // [3:5] is the sub-list for method output_type
-	1, // [1:3] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	8, // 0: api.GetDomainsStatusResponse.domain_status:type_name -> api.GetDomainsStatusResponse.DomainStatusEntry
+	9, // 1: api.GetTaskResultDomainsStatusResponse.domain_status:type_name -> api.GetTaskResultDomainsStatusResponse.DomainStatusEntry
+	0, // 2: api.Api.GetDomainsStatus:input_type -> api.GetDomainsRequest
+	2, // 3: api.Api.GetReports:input_type -> api.GetReportsRequest
+	4, // 4: api.Api.CreateTaskDomainsStatus:input_type -> api.CreateTaskDomainsStatusRequest
+	6, // 5: api.Api.GetTaskResultDomainsStatus:input_type -> api.GetTaskResultDomainsStatusRequest
+	1, // 6: api.Api.GetDomainsStatus:output_type -> api.GetDomainsStatusResponse
+	3, // 7: api.Api.GetReports:output_type -> api.GetReportsResponse
+	5, // 8: api.Api.CreateTaskDomainsStatus:output_type -> api.CreateTaskDomainsStatusResponse
+	7, // 9: api.Api.GetTaskResultDomainsStatus:output_type -> api.GetTaskResultDomainsStatusResponse
+	6, // [6:10] is the sub-list for method output_type
+	2, // [2:6] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_api_proto_init() }
@@ -281,7 +489,7 @@ func file_api_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_proto_rawDesc), len(file_api_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
